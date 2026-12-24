@@ -115,4 +115,5 @@ function finish(){const correct=questions.reduce((n,q,i)=>n+(answers[i]===q[3]?1
 function adaptUpcoming(){const remaining=order.slice(position+1);const est=estimate();remaining.sort((a,b)=>{const cost=i=>Math.abs(levelIndex(questions[i])-est)*1.4+(counts().c[levelIndex(questions[i])]/quotas[levelIndex(questions[i])])*.35;return cost(a)-cost(b)});order.splice(position+1,remaining.length,...remaining)}
 $("start").onclick=start;$("next").onclick=()=>{if(position<49){adaptUpcoming();position++;render()}else finish()};$("prev").onclick=()=>{if(position>0){position--;render()}};$("restart").onclick=start;$("review").onclick=()=>{position=0;reviewMode=true;order=questions.map((_,i)=>i);$("result").classList.add("hidden");$("quiz").classList.remove("hidden");$("next").textContent="التالي";render()};
 </script>
+<script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
 </body></html>
